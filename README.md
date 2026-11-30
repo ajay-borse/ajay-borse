@@ -1,7 +1,7 @@
 **Ajay Borse**  
 - **College Mail:** <1272250586@mitwpu.edu.in>  
 - **Personal Mail:** <borseajay266@gmail.com>  
-- **Video Link:** <your-unlisted-video-link>  
+- **Video Link:** <https://drive.google.com/file/d/1VUfR_bGA6-xpCoJYX_vAg8NT4a0O7U8u/view?usp=sharing>  
 - **Run:** `python check.py <path-to-pack-folder>`
 
 # Weather network checker
