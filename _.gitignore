@@ -1,0 +1,6 @@
+data/
+gps/
+stations.csv
+plots/
+fake_pack/
+__pycache__/

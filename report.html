@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ridgeline Weather Network — Spring Health Report</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 12mm 14mm;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Georgia, sans-serif;
+      color: #1f2933;
+      background: #f4f5f7;
+      line-height: 1.42;
+      font-size: 10.5pt;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 16px auto;
+      background: #ffffff;
+      padding: 13mm 15mm;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .page {
+        width: auto;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+    }
+
+    header {
+      border-bottom: 2px solid #1f3a52;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    header h1 {
+      font-size: 16.5pt;
+      color: #1f3a52;
+      letter-spacing: -0.2px;
+      line-height: 1.15;
+    }
+
+    header .subtitle {
+      font-size: 9.2pt;
+      color: #52606d;
+      margin-top: 2px;
+    }
+
+    .meta {
+      text-align: right;
+      font-size: 8.5pt;
+      color: #52606d;
+      line-height: 1.35;
+    }
+
+    .decisions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card {
+      border: 1px solid #d9e2ec;
+      border-radius: 5px;
+      padding: 10px 12px;
+      background: #f8fafc;
+    }
+
+    .card.priority {
+      border-left: 4px solid #b83227;
+      background: #fff9f8;
+    }
+
+    .card.climate {
+      border-left: 4px solid #2b6cb0;
+    }
+
+    .card-label {
+      font-size: 7.8pt;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      font-weight: 700;
+      color: #52606d;
+      margin-bottom: 4px;
+    }
+
+    .card h2 {
+      font-size: 11.2pt;
+      color: #102a43;
+      margin-bottom: 4px;
+    }
+
+    .card p {
+      font-size: 9pt;
+      color: #334e68;
+    }
+
+    h3 {
+      font-size: 10.5pt;
+      color: #1f3a52;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border-bottom: 1px solid #d9e2ec;
+      padding-bottom: 3px;
+      margin: 12px 0 8px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8.8pt;
+      margin-bottom: 10px;
+    }
+
+    thead th {
+      background: #1f3a52;
+      color: #ffffff;
+      text-align: left;
+      padding: 6px 7px;
+      font-weight: 600;
+      font-size: 8.2pt;
+    }
+
+    tbody td {
+      padding: 6px 7px;
+      border-bottom: 1px solid #e4e7eb;
+      vertical-align: top;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #f9fafb;
+    }
+
+    .st-id {
+      font-weight: 700;
+      color: #102a43;
+      white-space: nowrap;
+    }
+
+    .st-name {
+      display: block;
+      font-weight: 400;
+      font-size: 7.8pt;
+      color: #616e7c;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 10px;
+      font-size: 7.6pt;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-ok {
+      background: #e6f4ea;
+      color: #1e6b3a;
+    }
+
+    .badge-fix {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .badge-excl {
+      background: #fde8e8;
+      color: #9b1c1c;
+    }
+
+    .lower-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .box {
+      border: 1px solid #d9e2ec;
+      border-radius: 5px;
+      padding: 9px 11px;
+    }
+
+    .box h4 {
+      font-size: 9.5pt;
+      color: #1f3a52;
+      margin-bottom: 5px;
+    }
+
+    .box ul, .box ol {
+      padding-left: 16px;
+      font-size: 8.6pt;
+      color: #334e68;
+    }
+
+    .box li {
+      margin-bottom: 4px;
+    }
+
+    .note-strip {
+      margin-top: 10px;
+      padding: 7px 10px;
+      background: #f0f4f8;
+      border-radius: 4px;
+      font-size: 8.3pt;
+      color: #334e68;
+    }
+
+    footer {
+      margin-top: 10px;
+      padding-top: 6px;
+      border-top: 1px solid #d9e2ec;
+      display: flex;
+      justify-content: space-between;
+      font-size: 7.8pt;
+      color: #7b8794;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div>
+        <h1>Ridgeline Weather Network — Health Report</h1>
+        <div class="subtitle">Six-Week Data Quality Review &amp; Next-Week Technician Plan</div>
+      </div>
+      <div class="meta">
+        <strong>Data Reviewed:</strong> 1 Mar – 11 Apr 2025<br />
+        <strong>Stations:</strong> 8 (S01 – S08) &nbsp;|&nbsp; <strong>Prepared for:</strong> Network Coordinator
+      </div>
+    </header>
+
+    <section class="decisions">
+      <div class="card climate">
+        <div class="card-label">Decision 1 — Spring Climate Summary</div>
+        <h2>Usable overall, with 4 quick fixes &amp; 3 exclusions</h2>
+        <p>
+          <strong>S01</strong> is clean as-is. <strong>S02, S06, S07, and S08</strong> are fully usable once simple software fixes are applied (pressure offset, clock shift, wind unit conversion, and removing a duplicate day). Exclude short faulty periods on <strong>S03</strong> (temp), <strong>S04</strong> (rain), and <strong>S05</strong> (humidity).
+        </p>
+      </div>
+      <div class="card priority">
+        <div class="card-label">Decision 2 — Technician Visit Next Week</div>
+        <h2>Send the technician to S03 (Valley Library)</h2>
+        <p>
+          <strong>S03’s temperature sensor is actively failing</strong> (stuck for 80 hours in March, plus impossible &minus;40&nbsp;&deg;C / +85&nbsp;&deg;C faults as recently as 8 April) and volunteers did not notice. Unlike S02, S06, and S07, lost S03 readings cannot be repaired later in software.
+        </p>
+      </div>
+    </section>
+
+    <h3>Station-by-Station Readiness for the Spring Summary</h3>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 17%;">Station</th>
+          <th style="width: 15%;">Status</th>
+          <th style="width: 40%;">What We Found in the Data</th>
+          <th style="width: 28%;">Action for Spring Summary</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="st-id">S01</span><span class="st-name">Saddle Ridge Hut</span></td>
+          <td><span class="badge badge-ok">Ready to Use</span></td>
+          <td>All sensors healthy. Heavy rain on 29 Mar (19.8&nbsp;mm) and cold/windy readings match real mountain weather at 2,913&nbsp;m.</td>
+          <td><strong>Keep all data.</strong> No changes needed.</td>
+        </tr>
+        <tr>
+          <td><span class="st-id">S02</span><span class="st-name">North Mesa School</span></td>
+          <td><span class="badge badge-fix">Fix &amp; Use</span></td>
+          <td>Pressure jumped +6.7&nbsp;hPa on 21 Mar (11:20 AM local) after the uncalibrated board swap and stayed offset.</td>
+          <td><strong>Correct pressure:</strong> subtract 6.7&nbsp;hPa from 21 Mar 17:20 UTC onward. Keep all other channels.</td>
+        </tr>
+        <tr>
+          <td><span class="st-id">S03</span><span class="st-name">Valley Library</span></td>
+          <td><span class="badge badge-excl">Exclude Temp</span></td>
+          <td>Unlogged temperature failure: stuck at 6.5&nbsp;&deg;C for 80 hours (18–21 Mar) plus 4 sensor fault spikes (&minus;40&nbsp;&deg;C and +85&nbsp;&deg;C).</td>
+          <td><strong>Exclude faulty temp windows</strong> (and 4 spike rows). Keep all other channels.</td>
+        </tr>
+        <tr>
+          <td><span class="st-id">S04</span><span class="st-name">Foothills Garden</span></td>
+          <td><span class="badge badge-excl">Exclude Rain</span></td>
+          <td>Rain funnel clogged 29 Mar – 2 Apr (missed ~23&nbsp;mm), then dumped 33.4&nbsp;mm in 30 min when cleared. Mild daytime warm tint after white paint (15 Mar).</td>
+          <td><strong>Exclude rain</strong> from 29 Mar – 2 Apr 16:30 UTC (total is roughly right, timing is lost).</td>
+        </tr>
+        <tr>
+          <td><span class="st-id">S05</span><span class="st-name">Eastside Rec Centre</span></td>
+          <td><span class="badge badge-excl">Exclude RH</span></td>
+          <td>Humidity read above 100% (up to 105%) from 7–11 Mar. Station sheet latitude is also wrong (39.5700 vs. GPS 39.7540, ~20&nbsp;km off).</td>
+          <td><strong>Exclude humidity</strong> 7 Mar 12:10 – 11 Mar 00:00 UTC. <strong>Update map latitude</strong> from GPS.</td>
+        </tr>
+        <tr>
+          <td><span class="st-id">S06</span><span class="st-name">South Hills Fire</span></td>
+          <td><span class="badge badge-fix">Fix &amp; Use</span></td>
+          <td>After the 24 Mar battery swap, the clock switched to local time (6 hours behind UTC), creating 36 overlapping timestamps.</td>
+          <td><strong>Correct clock:</strong> add +6 hours to all timestamps from 24 Mar 16:10 UTC onward.</td>
+        </tr>
+        <tr>
+          <td><span class="st-id">S07</span><span class="st-name">Riverbend Farm</span></td>
+          <td><span class="badge badge-fix">Fix &amp; Use</span></td>
+          <td>After the 26 Mar anemometer swap, wind speed dropped to ~1/3.6 of normal — the new unit reports m/s instead of km/h.</td>
+          <td><strong>Correct wind:</strong> multiply wind speed by 3.6 from 26 Mar 15:40 UTC onward.</td>
+        </tr>
+        <tr>
+          <td><span class="st-id">S08</span><span class="st-name">Plains Grange Hall</span></td>
+          <td><span class="badge badge-fix">Trim &amp; Use</span></td>
+          <td>35.7-hour missing gap (16–18 Mar, SIM ran out) and an exact duplicate copy of 5 April appended to the end of the file.</td>
+          <td><strong>Remove duplicate 5 Apr rows</strong> and note the 16–18 Mar gap in averages.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="lower-grid">
+      <div class="box">
+        <h4>Next Week’s 1-Hour Technician Visit: S03 (Valley Library)</h4>
+        <ol>
+          <li><strong>Check first (0–15 min):</strong> Open the logger box and inspect the temperature sensor cable, terminals, and radiation shield for loose wires, moisture, or corrosion (the classic cause of &minus;40/+85 fault codes).</li>
+          <li><strong>Verify &amp; swap (15–45 min):</strong> Compare live logger temperature against a handheld reference thermometer. If readings still jump or freeze, replace the probe with a spare.</li>
+          <li><strong>Confirm live feed (45–60 min):</strong> Watch two 10-minute cycles log cleanly before leaving.</li>
+        </ol>
+      </div>
+
+      <div class="box">
+        <h4>Why Not Other Stations First? (Follow-Up Queue)</h4>
+        <ul>
+          <li><strong>S06 (Clock) &amp; S07 (Wind):</strong> Both are simple configuration mismatches (timezone &amp; m/s units). Data is 100% recoverable in software now; a local volunteer can fix settings by phone/guide.</li>
+          <li><strong>S02 (Pressure):</strong> Still off by +6.7&nbsp;hPa, so calibrate on the <em>following</em> visit with a calibration kit. Safe to offset in software until then.</li>
+          <li><strong>S04 &amp; S08:</strong> Rain funnel is already cleared and SIM is already topped up.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="note-strip">
+      <strong>Real Weather Confirmed (Keep):</strong> The heavy rain on 29 March (18–21&nbsp;mm across 7 stations) and 100% humidity spells on 30 March (S05, S06) were confirmed across neighbouring stations and are <strong>real spring storm/fog events</strong>, not sensor faults.
+    </div>
+
+    <footer>
+      <span>Ridgeline Schools Weather Network &bull; Automated Quality Audit</span>
+      <span>Full machine-readable log: <strong>flags.csv</strong></span>
+    </footer>
+  </div>
+</body>
+</html>

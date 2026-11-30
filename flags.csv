@@ -1,0 +1,20 @@
+station_id,channel,start_utc,end_utc,issue,action,note
+S01,rain_mm,2025-03-29 00:00,2025-03-29 23:50,heavy rain day (real),keep,"19.8 mm in one day looks extreme, but 6 other stations also had 8 mm or more that day, so it is a real storm."
+S02,pressure_hpa,2025-03-21 17:20,2025-04-11 23:50,pressure level step,correct,Pressure jumps +6.7 hPa against the other stations at 2025-03-21 17:20 and then stays a constant distance away; compared with the height-expected level of the network the later part is off by +6.1 hPa; add -6.7 hPa to this period.
+S02,rain_mm,2025-03-29 00:00,2025-03-29 23:50,heavy rain day (real),keep,"21.2 mm in one day looks extreme, but 6 other stations also had 8 mm or more that day, so it is a real storm."
+S03,temp_c,2025-03-05 14:20,2025-03-05 14:20,sensor error code,exclude,"A reading of exactly -40 while the readings around it are about -3.5; this is a typical error value of digital sensors, not weather."
+S03,temp_c,2025-03-12 03:40,2025-03-12 03:40,impossible values,exclude,"1 reading(s) outside -60 to 60 (min 85, max 85), so the sensor is faulty for the whole window."
+S03,temp_c,2025-03-18 06:00,2025-03-21 14:00,stuck sensor,exclude,The same value 6.5 repeats for 481 readings (80 h) while the other stations keep changing; real weather never stays flat that long.
+S03,rain_mm,2025-03-29 00:00,2025-03-29 23:50,heavy rain day (real),keep,"18.6 mm in one day looks extreme, but 6 other stations also had 8 mm or more that day, so it is a real storm."
+S03,temp_c,2025-04-02 22:10,2025-04-02 22:10,sensor error code,exclude,"A reading of exactly -40 while the readings around it are about 8.6; this is a typical error value of digital sensors, not weather."
+S03,temp_c,2025-04-08 09:50,2025-04-08 09:50,impossible values,exclude,"1 reading(s) outside -60 to 60 (min 85, max 85), so the sensor is faulty for the whole window."
+S04,rain_mm,2025-03-29 03:10,2025-04-02 16:30,"blocked rain gauge, then dump",exclude,"The gauge caught 23 mm less than its neighbours in 2 rainy spell(s), then logged 33.4 mm in 30 min while neighbours were dry (funnel emptying); the window total 33.4 mm is close to the neighbours' 31.0 mm, so only the timing is lost."
+S05,metadata,2025-03-01 00:00,2025-04-11 23:50,station position wrong,correct,"stations.csv gives (39.57, -104.8957) but the GPS fixes sit at (39.7540, -104.8957), 20.3 km away; use the GPS position."
+S05,rh_pct,2025-03-07 12:10,2025-03-11 00:00,impossible values,exclude,"451 reading(s) outside 0 to 100 (min 99, max 105), so the sensor is faulty for the whole window."
+S05,rh_pct,2025-03-30 04:30,2025-03-30 06:40,humidity pinned at 100 (real),keep,"14 readings at 100 % but the other stations also sit near 98 % then, so it is fog or rain."
+S06,all,2025-03-24 16:10,2025-04-11 23:50,logger clock offset from GPS,correct,GPS time and logger time disagree: the logger clock is 6.00 h behind GPS UTC (file shows 2025-03-24 10:10 to 2025-04-11 17:50); add 6.00 h to every timestamp in this period.
+S06,rh_pct,2025-03-30 04:50,2025-03-30 07:10,humidity pinned at 100 (real),keep,"15 readings at 100 % but the other stations also sit near 97 % then, so it is fog or rain."
+S07,wind_kmh,2025-03-26 15:40,2025-04-11 23:50,wind speed scale changed,correct,"Against the other stations this wind sensor reads 1.04 of normal before 2025-03-26 15:40 and 0.28 after, a constant factor, so multiply this period by 3.60 (m/s logged as km/h)."
+S07,rain_mm,2025-03-29 00:00,2025-03-29 23:50,heavy rain day (real),keep,"18.4 mm in one day looks extreme, but 6 other stations also had 8 mm or more that day, so it is a real storm."
+S08,all,2025-03-16 14:00,2025-03-18 01:30,missing data (gap),exclude,214 intervals (35.7 h) have no record at all.
+S08,all,2025-04-05 00:00,2025-04-05 23:50,duplicated records,exclude,144 records repeat timestamps already logged (identical to the first copy); keep the first copy only.
